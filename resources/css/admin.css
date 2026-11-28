@@ -1,0 +1,57 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f4f6; color: #1b1b1f; line-height: 1.5; }
+a { color: #3b5bdb; }
+.shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+@media (max-width: 760px) { .shell { grid-template-columns: 1fr; } }
+aside { background: #1b1b1f; color: #fff; padding: 1.5rem 1rem; }
+aside h2 { font-size: 1rem; margin: 0 0 1.5rem; }
+aside a { display: block; color: #cfd0d6; text-decoration: none; padding: .55rem .75rem; border-radius: 8px; }
+aside a:hover, aside a.on { background: #2e2e35; color: #fff; }
+aside form { margin-top: 1.5rem; }
+main { padding: 2rem; max-width: 1000px; width: 100%; }
+h1 { margin-top: 0; }
+.panel { background: #fff; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.panel h2 { margin-top: 0; font-size: 1.1rem; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+@media (max-width: 760px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; margin-bottom: 1rem; }
+label small { font-weight: 400; color: #666; }
+label.check { display: flex; align-items: center; gap: .5rem; font-weight: 500; }
+input, textarea, select { font: inherit; padding: .55rem .7rem; border: 1px solid #c9cad1; border-radius: 8px; background: #fff; width: 100%; }
+input[type=checkbox] { width: auto; }
+input[type=color] { padding: 2px; height: 40px; }
+.btn { display: inline-block; background: #3b5bdb; color: #fff; border: 0; padding: .6rem 1.1rem; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.btn.danger { background: #c92a2a; }
+.btn.light { background: #e7e8ee; color: #1b1b1f; }
+.btn.sm { padding: .3rem .7rem; font-size: .85rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .6rem; border-bottom: 1px solid #eee; vertical-align: middle; }
+td img.thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; }
+.badge { font-size: .75rem; padding: .15rem .55rem; border-radius: 99px; background: #e7e8ee; }
+.badge.ok { background: #d3f9d8; } .badge.star { background: #fff3bf; }
+.flash { background: #d3f9d8; padding: .75rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+.err { color: #c92a2a; font-size: .85rem; font-weight: 400; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.stat { background: #fff; padding: 1.2rem; border-radius: 12px; }
+.stat b { font-size: 2rem; display: block; }
+.imgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.imgs .item { background: #f4f4f6; border-radius: 10px; padding: .6rem; }
+.imgs img { width: 100%; height: 130px; object-fit: cover; border-radius: 6px; margin-bottom: .5rem; }
+.imgs .item label { margin-bottom: .4rem; }
+.current { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+.current img { height: 56px; border-radius: 6px; }
+.login { max-width: 380px; margin: 12vh auto; }
+.row-actions { display: flex; gap: .4rem; }
+
+.imgs .item { cursor: grab; position: relative; }
+.imgs .item.dragging { opacity: .4; }
+.imgs .item .grip { position: absolute; top: .9rem; left: .9rem; background: rgba(0,0,0,.6); color: #fff; border-radius: 6px; padding: 0 .4rem; font-size: .8rem; }
+.imgs .item.over { outline: 2px dashed #3b5bdb; }
+tr.dragging { opacity: .4; } tr.over td { border-top: 2px solid #3b5bdb; }
+.handle { cursor: grab; color: #999; user-select: none; }
+.hint { color: #666; font-size: .85rem; }
+.warn { background: #fff3bf; padding: .9rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+.bars { display: flex; align-items: flex-end; gap: 3px; height: 70px; margin: .5rem 0 1rem; }
+.bars i { flex: 1; background: #3b5bdb; border-radius: 2px 2px 0 0; min-height: 2px; display: block; }
+.copy { display: flex; gap: .5rem; } .copy input { flex: 1; }
