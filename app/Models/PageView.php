@@ -12,6 +12,6 @@ class PageView extends Model
 
     protected function casts(): array
     {
-        return ['viewed_on' => 'date'];
+        return ['viewed_on' => 'date:Y-m-d'];
     }
 }

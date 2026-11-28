@@ -27,6 +27,16 @@ class PublicSiteTest extends TestCase
         }
     }
 
+    public function test_repeat_visits_increment_a_single_daily_counter(): void
+    {
+        $this->get('/')->assertOk();
+        $this->get('/')->assertOk();
+        $this->get('/')->assertOk();
+
+        $this->assertDatabaseCount('page_views', 1);
+        $this->assertDatabaseHas('page_views', ['path' => '/', 'viewed_on' => today()->toDateString(), 'count' => 3]);
+    }
+
     public function test_public_project_is_listed_and_viewable(): void
     {
         $this->project();
