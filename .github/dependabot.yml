@@ -17,6 +17,10 @@ updates:
       interval: weekly
     cooldown:
       default-days: 5
+    # Laravel 12 supports PHPUnit up to 12, so skip PHPUnit major bumps until the framework does.
+    ignore:
+      - dependency-name: phpunit/phpunit
+        update-types: ['version-update:semver-major']
     groups:
       composer-minor-and-patch:
         update-types: [minor, patch]
