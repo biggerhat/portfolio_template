@@ -41,7 +41,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            'url' => '/storage', // relative, so it works on any host/port (APP_URL is often wrong in dev)
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

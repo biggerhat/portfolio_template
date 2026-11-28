@@ -22,6 +22,7 @@
     <meta property="og:title" content="@yield('og_title', $site['site_name'])">
     <meta property="og:description" content="{{ $desc }}">
     @php $ogImage = trim($__env->yieldContent('og_image')) ?: ($url('share_image') ?: ($url('hero_image') ?: $url('about_image'))); @endphp
+    @php $ogImage = $ogImage ? (str_starts_with($ogImage, '/') ? url($ogImage) : $ogImage) : null; @endphp
     @if ($ogImage)<meta property="og:image" content="{{ $ogImage }}"><meta name="twitter:card" content="summary_large_image">@endif
     @yield('head')
     <link rel="preconnect" href="https://fonts.bunny.net">

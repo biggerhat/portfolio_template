@@ -61,7 +61,7 @@ class CreateAdmin extends Command
             $this->warn("Generated password (shown once): {$password}");
         }
 
-        $this->line('Log in at '.rtrim(config('app.url'), '/').'/admin/login');
+        $this->line('Log in at /admin/login on your site (http://localhost:8000/admin/login if you use `php artisan serve`).');
 
         return self::SUCCESS;
     }

@@ -92,4 +92,14 @@ class AdminTest extends TestCase
         $this->post('/admin/settings/preset', ['preset' => 'photography'])->assertRedirect();
         $this->assertSame('Galleries', Setting::get('nav_work_label'));
     }
+
+    public function test_uploaded_images_use_relative_urls_and_absolute_og_image(): void
+    {
+        $this->assertSame('/storage', config('filesystems.disks.public.url'));
+
+        $project = Project::create(['title' => 'P', 'slug' => 'p', 'visibility' => 'public', 'layout' => 'stack', 'cover_image' => 'projects/x.webp']);
+
+        $this->assertSame('/storage/projects/x.webp', parse_url($project->cover_url, PHP_URL_PATH));
+        $this->get('/work/p')->assertOk()->assertSee('content="http://localhost/storage/projects/x.webp"', false);
+    }
 }
