@@ -16,7 +16,7 @@
         <label>Description <small>Blank line = new paragraph</small>
             <textarea name="description" rows="6">{{ $o('description') }}</textarea></label>
         <div class="grid3">
-            <label>Category <small>e.g. Branding, Poster, Illustration</small><input name="category" value="{{ $o('category') }}"></label>
+            <label>Category <input name="category" value="{{ $o('category') }}" placeholder="e.g. Branding, Poster, Illustration"></label>
             <label>Client / course <input name="client" value="{{ $o('client') }}"></label>
             <label>Year <input type="number" name="year" value="{{ $o('year') }}"></label>
         </div>
