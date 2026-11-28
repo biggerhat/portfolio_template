@@ -17,6 +17,8 @@
         body { margin: 0; font-family: '{{ $S['body_font'] }}', sans-serif; color: #111; font-size: 11pt; line-height: 1.5; }
         h1, h2, h3 { font-family: '{{ $S['heading_font'] }}', sans-serif; margin: 0 0 .4em; line-height: 1.1; }
         h1 { font-size: 40pt; } h2 { font-size: 22pt; } h3 { font-size: 13pt; margin-top: 1em; color: {{ $S['accent_color'] }}; }
+        h1, h2, h3, .meta { break-after: avoid; page-break-after: avoid; }
+        p { orphans: 3; widows: 3; }
         .page { page-break-after: always; break-after: page; }
         .page:last-child { page-break-after: auto; break-after: auto; }
         .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; }
