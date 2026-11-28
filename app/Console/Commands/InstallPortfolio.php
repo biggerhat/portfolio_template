@@ -41,7 +41,7 @@ class InstallPortfolio extends Command
         }
 
         $db = config('database.connections.sqlite.database');
-        if (config('database.default') === 'sqlite' && $db && ! file_exists($db)) {
+        if (config('database.default') === 'sqlite' && $db && $db !== ':memory:' && ! file_exists($db)) {
             touch($db);
         }
 
