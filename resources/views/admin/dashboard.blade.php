@@ -1,9 +1,6 @@
 @extends('layouts.admin')
 @section('content')
 <h1>Dashboard</h1>
-@if ($defaultPassword)
-    <div class="warn"><b>Change your password.</b> You're still using the default one. Do it at the bottom of this page before putting the site online.</div>
-@endif
 <div class="stats">
     <div class="stat"><b>{{ $projectCount }}</b>Projects ({{ $publishedCount }} public)</div>
     <div class="stat"><b>{{ $viewTotal }}</b>Visits, last 30 days</div>

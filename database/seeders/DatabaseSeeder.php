@@ -2,28 +2,13 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Creates the single admin account. Credentials come from .env
-     * (ADMIN_EMAIL / ADMIN_PASSWORD). The portfolio itself starts blank.
+     * Intentionally empty: the portfolio starts blank and no default credentials exist.
+     * Create the admin with `php artisan portfolio:admin`.
      */
-    public function run(): void
-    {
-        $password = env('ADMIN_PASSWORD', 'change-me-please');
-
-        // Never create an admin with the well-known default password on a production server.
-        if (app()->isProduction() && $password === 'change-me-please') {
-            throw new \RuntimeException('Set a strong ADMIN_PASSWORD in .env before seeding in production.');
-        }
-
-        User::updateOrCreate(
-            ['email' => env('ADMIN_EMAIL', 'admin@example.com')],
-            ['name' => 'Admin', 'password' => Hash::make($password)]
-        );
-    }
+    public function run(): void {}
 }

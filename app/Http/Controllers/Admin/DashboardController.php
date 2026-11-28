@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
 use App\Models\PageView;
 use App\Models\Project;
-use Illuminate\Support\Facades\Hash;
 
 class DashboardController extends Controller
 {
@@ -30,7 +29,6 @@ class DashboardController extends Controller
             'viewTotal' => $days->sum('total'),
             'topPages' => PageView::where('viewed_on', '>=', $since)
                 ->selectRaw('path, max(label) as label, sum(count) as total')->groupBy('path')->orderByDesc('total')->take(8)->get(),
-            'defaultPassword' => Hash::check('change-me-please', auth()->user()->password),
         ]);
     }
 }
